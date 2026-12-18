@@ -42,8 +42,19 @@ python -m prism_ri.docs_tables --check  # what CI runs
 
 | Project | Question it answers |
 | :-- | :-- |
-| [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | which life insurance costs are directly attributable (B65) or not (B66) |
+| [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) | which life insurance costs are directly attributable (B65) or not (B66) |
 | [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one |
 | **Prism-RI** | why the net Combined Ratios differ once reinsurance held is taken into account |
 
-The source code is on [GitHub](https://github.com/fxcarttanneur/prism-ri).
+## Links
+
+* **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri)
+* **Source code:** [github.com/fxcarttanneur/prism-ri](https://github.com/fxcarttanneur/prism-ri)
+* **Run the notebook in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-ri/lab/index.html?path=01_ri_gross_to_net_walk.ipynb)
+* **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819)
+* **Prism series:** [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) is the gross companion for property and casualty insurers, and [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) the case study for life insurers. The projects share no code and each runs on its own
+* **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-ri/issues)
+* **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
+
+Prism-RI is released under the [MIT licence](https://github.com/fxcarttanneur/prism-ri/blob/main/LICENSE). All data in this
+documentation is synthetic.

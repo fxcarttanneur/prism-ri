@@ -4,6 +4,7 @@
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-ri/lab/index.html?path=01_ri_gross_to_net_walk.ipynb)
 [![CI Close Pipeline](https://github.com/fxcarttanneur/prism-ri/actions/workflows/monthly_close.yml/badge.svg)](https://github.com/fxcarttanneur/prism-ri/actions/workflows/monthly_close.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25393819.svg)](https://doi.org/10.5281/zenodo.25393819)
 
 Prism-RI is an open-source Python pipeline for Property & Casualty insurers that buy reinsurance and report on two
 bases. In one run it closes the ceded books under the Swiss statutory accounts (Local GAAP), where reinsurance mirrors
@@ -200,11 +201,13 @@ pandoc docs/0*.md docs/appendix-*.md -o prism-ri-whitepaper.docx --toc
 2. ✅ Treaty engine, IFRS 17 reinsurance held valuation, exact net Combined Ratio walk, eight control gates
 3. ✅ Audit Pack, CI close pipeline, AI governance agent behind a pull-request review gate
 4. ✅ Documentation generated from the code, Q1-Q4 case study, browser notebook
-5. ⬜ Archived releases with a DOI on Zenodo
+5. ✅ Archived releases with a DOI on Zenodo
 
 ## How to cite
 
-Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button gives them in APA and
+Each GitHub release is archived on Zenodo. Cite all versions with
+[10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819), or v0.1.0 alone with
+[10.5281/zenodo.25393821](https://doi.org/10.5281/zenodo.25393821). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button gives them in APA and
 BibTeX.
 
 ## Author
