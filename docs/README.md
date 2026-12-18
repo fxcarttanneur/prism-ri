@@ -51,6 +51,7 @@ python -m prism_ri.docs_tables --check  # what CI runs
 * **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri)
 * **Source code:** [github.com/fxcarttanneur/prism-ri](https://github.com/fxcarttanneur/prism-ri)
 * **Run the notebook in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-ri/lab/index.html?path=01_ri_gross_to_net_walk.ipynb)
+* **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819)
 * **Prism series:** [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) is the gross companion for property and casualty insurers, and [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) the case study for life insurers. The projects share no code and each runs on its own
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-ri/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))

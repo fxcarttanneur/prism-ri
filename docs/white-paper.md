@@ -198,7 +198,8 @@ person approves. The design follows FINMA Guidance 08/2024 on the governance of 
 Reinsurance held does not have to be the last step of a dual-reporting close. When both ledgers are computed from the
 same cash flows, the net Combined Ratio walk is an identity that can be checked at every close, and its completeness
 can be proved over the run-off. Prism-RI, its data generator, tests and documentation are available at
-[github.com/fxcarttanneur/prism-ri](https://github.com/fxcarttanneur/prism-ri).
+[github.com/fxcarttanneur/prism-ri](https://github.com/fxcarttanneur/prism-ri) under the MIT licence, and releases are
+archived on Zenodo under [DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819).
 
 ## References
 
