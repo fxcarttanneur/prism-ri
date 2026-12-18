@@ -1,4 +1,4 @@
-"""Multi-period net profit conservation (CLAUDE.md section 2, Appendix C).
+"""Multi-period net profit conservation (Appendix C).
 
 Over the full run-off the cumulative undiscounted net underwriting profit is identical under
 Local GAAP and IFRS 17: every difference between the ledgers is a timing difference carried by a

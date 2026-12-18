@@ -23,7 +23,7 @@ T_HORIZON = 24  # run-off horizon in quarters (to 2031Q4); all cash flows settle
 LEGACY_COHORTS: tuple[int, ...] = (-2, -1, 0)
 COHORTS_2026: tuple[int, ...] = (1, 2, 3, 4)
 ALL_COHORTS: tuple[int, ...] = LEGACY_COHORTS + COHORTS_2026
-TOL_CHF = 1e-6  # penny-exact tolerance for every control gate (CLAUDE.md section 2)
+TOL_CHF = 1e-6  # penny-exact tolerance for every control gate
 TOL_RATIO = 1e-9  # tolerance on ratio identities (dimensionless)
 
 # Seasonal pattern of expected property claims by calendar quarter (storm season Q2-Q3).

@@ -1,6 +1,6 @@
 """Probabilistic edge: CFO Gross-to-Net commentary drafted from the Audit Pack, never from ledgers.
 
-Boundary (CLAUDE.md section 4): the agent reads only ``outputs/audit_pack.json``, writes only under
+Boundary: the agent reads only ``outputs/audit_pack.json``, writes only under
 ``governance/`` and cannot change a ledger figure. A draft is prose with placeholders such as
 ``{TOTAL.FY2026.cr_net_ifrs17:pct}``; figures are substituted from the audited close at render
 time, and ``--verify`` rejects any draft that types a number of its own or cites an unknown key.

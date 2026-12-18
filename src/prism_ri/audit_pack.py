@@ -1,6 +1,6 @@
 """Reproducible JSON / Markdown close Audit Pack.
 
-The JSON is the only input the AI governance agent may read (CLAUDE.md section 4). It carries the
+The JSON is the only input the AI governance agent may read. It carries the
 SHA-256 of every input file, the full Q1-Q4 + FY2026 bridge, treaty-level ceded results, the
 loss-component / Loss-Recovery figures, the run-off conservation totals and the CTL-01..CTL-08
 outcomes. Nothing in it depends on the clock, so identical inputs give a byte-identical pack.

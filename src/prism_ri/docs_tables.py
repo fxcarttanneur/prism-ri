@@ -1,4 +1,4 @@
-"""Generate every figure quoted in ``docs/`` from the close (CLAUDE.md: single source of truth).
+"""Generate every figure quoted in ``docs/`` from the close.
 
 The Markdown chapters hold marked regions that this module rewrites:
 

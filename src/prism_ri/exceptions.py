@@ -1,4 +1,4 @@
-"""Custom exceptions raised by the control gates (CLAUDE.md section 2: no silent failures)."""
+"""Custom exceptions raised by the control gates."""
 
 from __future__ import annotations
 
