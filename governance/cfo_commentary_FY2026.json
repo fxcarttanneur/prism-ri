@@ -1,0 +1,10 @@
+{
+  "engine": "offline",
+  "paragraphs": [
+    "**Headline.** The net combined ratio closes at {TOTAL.FY2026.cr_net_ifrs17:pct} under IFRS 17 against {TOTAL.FY2026.cr_net_lgaap:pct} under Local GAAP, a spread of {TOTAL.FY2026.delta_cr_net:pts}. The gross spread imported from Prism-PC-Bridge explains {TOTAL.FY2026.d_gross:pts} of it; re-basing that spread from gross to net premium contributes {TOTAL.FY2026.eps_denom:pts}.",
+    "**Reinsurance drivers.** Discounting of the Asset for Incurred Claims, together with the risk adjustment for risk transferred, moves the net ratio by {TOTAL.FY2026.d_aic_disc:pts}. Reclassifying non-contingent ceding commissions and reinstatement premiums under IFRS 17.86 moves it by {TOTAL.FY2026.d_comm_reinst:pts}, the Property coverage-pattern effect by {TOTAL.FY2026.d_tb:pts} and the reinsurer non-performance adjustment by {TOTAL.FY2026.d_npr_cr:pts}.",
+    "**Commercial Liability.** The Q3 expense shock and the Q4 fall in CHF rates made the 2026 cohort onerous. The 40% quota share recognises a Loss-Recovery Component under IFRS 17.66A worth {COMLIAB.FY2026.d_loss_rec:pts} on the line's net ratio, which closes at {COMLIAB.FY2026.cr_net_ifrs17:pct} (Local GAAP {COMLIAB.FY2026.cr_net_lgaap:pct}).",
+    "**Property and Motor.** The Q2 storm loaded Property's gross ratio; after the surplus and catastrophe covers the line nets at {PROPERTY.FY2026.cr_net_ifrs17:pct} under IFRS 17. Motor nets at {MOTOR.FY2026.cr_net_ifrs17:pct}, with its sliding-scale commission and per-occurrence XoL recoveries reconciled under CTL-02 and CTL-03.",
+    "**Controls.** Every figure above passed CTL-01 to CTL-08 before this draft was written. Threshold flags, if any, are proposals for the reviewer and change no ledger figure."
+  ]
+}

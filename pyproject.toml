@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-ri"
+version = "0.1.0"
+description = "Deterministic Reinsurance Held Mirroring & Gross-to-Net Dual-Ledger Close Bridge (Local GAAP <-> IFRS 17)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "F.-X. Cart-Tanneur" }
+]
+keywords = [
+    "actuarial-science",
+    "ifrs-17",
+    "reinsurance",
+    "combined-ratio",
+    "non-life-insurance",
+    "financial-close",
+    "swiss-gaap"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting"
+]
+
+# Core dependencies kept strictly compatible with JupyterLite (Pyodide)
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+    "jupyterlab>=4.1.0",
+    "nbformat>=5.9.0"
+]
+ai = [
+    "anthropic>=0.75.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/fxcarttanneur/prism-ri"
+Repository = "https://github.com/fxcarttanneur/prism-ri"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

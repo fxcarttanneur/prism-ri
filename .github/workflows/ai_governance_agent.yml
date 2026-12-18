@@ -1,0 +1,116 @@
+# PR-gated AI governance agent (deterministic core, probabilistic edge).
+#
+# Re-runs the deterministic close (CTL-01..CTL-08 must pass), drafts the CFO Gross-to-Net
+# Combined Ratio commentary and threshold flags from outputs/audit_pack.json only, gates the draft
+# (no typed numbers, unknown placeholders or files outside governance/) and opens a pull request
+# for a human to review. It never pushes to main and never writes data/ or outputs/.
+#   - Started by hand: choose engine "offline" (template, free) or "api" (Claude API, paid,
+#     needs the ANTHROPIC_API_KEY secret).
+#   - After each green close on main: runs only when the repository variable
+#     PRISM_GOVERNANCE_ENGINE is "api"; otherwise it is skipped and costs nothing.
+# Opening PRs needs Settings > Actions > General > "Allow GitHub Actions to create and approve
+# pull requests".
+
+name: AI Governance Agent
+
+on:
+  workflow_run:
+    workflows: ["CI Close Pipeline"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: "offline = template draft, free; api = Claude API (needs ANTHROPIC_API_KEY)"
+        type: choice
+        options: [offline, api]
+        default: offline
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ai-governance-agent
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (vars.PRISM_GOVERNANCE_ENGINE == 'api' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: ai-governance/cfo-commentary-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev,ai]"
+      - name: Deterministic close (CTL-01..CTL-08 must pass first)
+        run: |
+          python -m prism_ri.data_generator
+          python -m prism_ri.ri_bridge
+          git diff --exit-code -- data/ outputs/
+      - name: Draft commentary (probabilistic edge, reads audit_pack.json only)
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PRISM_GOVERNANCE_MODEL: ${{ vars.PRISM_GOVERNANCE_MODEL }}
+          ENGINE: ${{ inputs.engine || vars.PRISM_GOVERNANCE_ENGINE || 'offline' }}
+        run: |
+          case "$ENGINE" in
+            api)
+              if [ -z "$ANTHROPIC_API_KEY" ]; then
+                echo "::error::Engine 'api' needs the ANTHROPIC_API_KEY secret."
+                exit 1
+              fi
+              python -m prism_ri.governance_agent --engine api ;;
+            offline)
+              python -m prism_ri.governance_agent --engine offline ;;
+            *)
+              echo "::error::Unknown engine '$ENGINE' (use offline or api)."
+              exit 1 ;;
+          esac
+          echo "kind=$ENGINE draft" >> "$GITHUB_OUTPUT"
+      - name: Gate the draft
+        run: |
+          python -m prism_ri.governance_agent --verify
+          pytest -v
+          outside=$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^governance/' || true)
+          if [ -n "$outside" ]; then
+            echo "::error::Governance agent changed files outside governance/:"
+            echo "$outside"
+            exit 1
+          fi
+      - name: Open pull request for human review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIND: ${{ steps.draft.outputs.kind }}
+        run: |
+          if git diff --quiet -- governance/ && [ -z "$(git ls-files --others --exclude-standard governance/)" ]; then
+            echo "Draft unchanged from main; no pull request needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add governance/
+          git commit -m "governance: CFO Gross-to-Net commentary ($KIND)"
+          git push -u origin "$BRANCH"
+          {
+            echo "Drafted by the AI governance agent from run ${{ github.run_id }} on main @ ${GITHUB_SHA::7}."
+            echo
+            echo "- Kind: **$KIND**. Figures are substituted from the audited close; the gate rejects typed numbers."
+            echo "- CTL-01..CTL-08, \`governance_agent --verify\` and pytest passed before this PR was opened."
+            echo "- Threshold flags in \`governance/threshold_flags_FY2026.json\` are proposals only."
+          } > "$RUNNER_TEMP/pr_body.md"
+          gh pr create --base main --head "$BRANCH" \
+            --title "CFO Gross-to-Net commentary ($KIND)" --body-file "$RUNNER_TEMP/pr_body.md"

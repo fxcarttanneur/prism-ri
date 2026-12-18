@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.md.txt
+*.txt.txt
+.venv/
+build/
+dist/
+_site/
+lite/_content/
+lite/_wheels/
+lite/.cache/
+.jupyterlite.doit.db
+lite/.jupyterlite.doit.db
+*.docx

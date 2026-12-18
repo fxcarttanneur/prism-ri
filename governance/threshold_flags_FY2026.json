@@ -1,0 +1,26 @@
+[
+  {
+    "flag": "net_cr_spread",
+    "lob": "MOTOR",
+    "value_pts": -5.8897,
+    "threshold_pts": 5.0
+  },
+  {
+    "flag": "net_cr_spread",
+    "lob": "PROPERTY",
+    "value_pts": -5.3859,
+    "threshold_pts": 5.0
+  },
+  {
+    "flag": "net_cr_spread",
+    "lob": "COMLIAB",
+    "value_pts": -5.8314,
+    "threshold_pts": 5.0
+  },
+  {
+    "flag": "loss_recovery_component",
+    "lob": "COMLIAB",
+    "value_pts": -0.7423,
+    "threshold_pts": 0.5
+  }
+]

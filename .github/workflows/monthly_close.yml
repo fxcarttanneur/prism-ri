@@ -1,0 +1,45 @@
+name: CI Close Pipeline
+# Runs the deterministic Q1-Q4 Gross-to-Net close on every push and pull request:
+# regenerate the synthetic inputs (they must match the committed files byte for byte), run the
+# treaty engine, IFRS 17 Reinsurance Held valuation and bridge with CTL-01..CTL-08, run pytest,
+# and publish the Audit Pack as a build artifact.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Generate synthetic Q1-Q4 data (seed 42)
+        run: |
+          python -m prism_ri.data_generator
+          git diff --exit-code -- data/
+      - name: Gross-to-Net close and control gates (CTL-01..CTL-08)
+        run: python -m prism_ri.ri_bridge
+      - name: Committed outputs, docs tables and governance draft are current
+        run: |
+          python -m prism_ri.docs_tables --check
+          python -m prism_ri.governance_agent --verify
+      - name: Test gates
+        run: pytest -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-pack-py${{ matrix.python-version }}
+          path: outputs/
