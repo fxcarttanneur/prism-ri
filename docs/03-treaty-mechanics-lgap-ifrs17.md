@@ -4,7 +4,7 @@ The treaty engine (`prism_ri.treaty_engine`) produces one nominal set of cash fl
 
 ## 3.1 Common timing conventions
 
-* The valuation grid is quarterly. Index $t=0$ is the opening balance sheet at 31.12.2025, $t=1,\dots,4$ are the 2026 quarters, and the run-off continues to the horizon $T$ (<!-- prism-ri:fact:horizon -->2031Q4<!-- /prism-ri:fact:horizon -->).
+* The valuation grid is quarterly. Index $$t=0$$ is the opening balance sheet at 31.12.2025, $$t=1,\dots,4$$ are the 2026 quarters, and the run-off continues to the horizon $$T$$ (<!-- prism-ri:fact:horizon -->2031Q4<!-- /prism-ri:fact:horizon -->).
 * Annual policies are written at the start of each quarter and earned pro rata over four quarters. Policies written in the last three quarters of 2025 form the opening unearned premium. At transition the IFRS 17 liability for remaining coverage equals the LGAAP unearned premium reserve, which CTL-08 checks.
 * Claims arise in the accident quarter and are paid along line-specific payment patterns. Large and catastrophe losses are modelled as individual events (Appendix A).
 * Reinsurance cash flows follow the underlying cash flows: recoveries are paid when the gross claim is paid.
@@ -25,13 +25,13 @@ The programme itself is generated from `data/synthetic/treaties_master.csv`:
 
 ## 3.2 Quota share with sliding-scale commission (Motor)
 
-The quota share cedes a fixed share $q$ of premiums and claims:
+The quota share cedes a fixed share $$q$$ of premiums and claims:
 
 $$
 P_c(t) = q\,P_g(t), \qquad L_c(t) = q\,L_g(t).
 $$
 
-The ceding commission is provisional at a rate $c_0$ and adjusts with the ceded loss ratio along a slope $s$, within a floor and a cap:
+The ceding commission is provisional at a rate $$c_0$$ and adjusts with the ceded loss ratio along a slope $$s$$, within a floor and a cap:
 
 $$
 c(\text{LR}) = \min\!\big(c_{max},\ \max(c_{min},\ c_0 - s\,(\text{LR} - \text{LR}_0))\big).
@@ -39,8 +39,8 @@ $$
 
 The engine splits the commission into two parts:
 
-* the **fixed** part, $c_{min}\,P_c$, payable whatever the claims experience; and
-* the **contingent** part, $(c(\text{LR}) - c_{min})\,P_c$, which depends on claims.
+* the **fixed** part, $$c_{min}\,P_c$$, payable whatever the claims experience; and
+* the **contingent** part, $$(c(\text{LR}) - c_{min})\,P_c$$, which depends on claims.
 
 | | Local GAAP | IFRS 17 |
 | :--- | :--- | :--- |
@@ -53,13 +53,13 @@ CTL-02 checks that fixed plus contingent commission equals the total commission,
 
 ## 3.3 Surplus treaty (Property)
 
-A surplus treaty cedes a risk-by-risk share that depends on the sum insured. With retention $M$ and capacity of $n$ lines, a risk with sum insured $S_j$ is ceded at
+A surplus treaty cedes a risk-by-risk share that depends on the sum insured. With retention $$M$$ and capacity of $$n$$ lines, a risk with sum insured $$S_j$$ is ceded at
 
 $$
 q_j = \frac{\min\!\big(\max(S_j - M, 0),\ nM\big)}{S_j}.
 $$
 
-The portfolio's effective cession is the premium-weighted average of $q_j$ over the risk profile in `property_risk_profile.csv`:
+The portfolio's effective cession is the premium-weighted average of $$q_j$$ over the risk profile in `property_risk_profile.csv`:
 
 <!-- prism-ri:table:risk_profile -->
 | Band | Sum insured (CHF M) | Premium share | Surplus cession |
@@ -80,13 +80,13 @@ The effective share for the case study is <!-- prism-ri:fact:surplus_share -->32
 
 ## 3.4 Per-occurrence excess of loss with reinstatements (Motor)
 
-The Motor excess of loss protects the retention left after the quota share. For each large loss $X_e$, the amount subject to the layer is the retained part $(1-q)X_e$, and the recovery is
+The Motor excess of loss protects the retention left after the quota share. For each large loss $$X_e$$, the amount subject to the layer is the retained part $$(1-q)X_e$$, and the recovery is
 
 $$
 \text{Rec}_e = \min\!\big(\max((1-q)X_e - D,\ 0),\ \ell\big)
 $$
 
-for a layer of limit $\ell$ excess of deductible $D$. The total of recoveries in a treaty year is capped at $(1+k)\ell$, where $k$ is the number of reinstatements.
+for a layer of limit $$\ell$$ excess of deductible $$D$$. The total of recoveries in a treaty year is capped at $$(1+k)\ell$$, where $$k$$ is the number of reinstatements.
 
 **Premium.** The deposit premium is a rate on the subject earned premium, earned over the treaty year.
 
@@ -96,7 +96,7 @@ $$
 R_e = r\cdot \rho \cdot P^{XL}_{year}\cdot \frac{\text{reinstated}_e}{\ell},
 $$
 
-where $r$ is the reinstatement rate and $\rho$ is the rate on subject premium. Only the first $k\ell$ of recoveries are reinstated. CTL-03 checks the booked total against
+where $$r$$ is the reinstatement rate and $$\rho$$ is the rate on subject premium. Only the first $$k\ell$$ of recoveries are reinstated. CTL-03 checks the booked total against
 
 $$
 \sum_e R_e = r\,\rho\,P^{XL}_{year}\cdot \frac{\min(\sum_e \text{Rec}_e,\ k\ell)}{\ell}.
@@ -119,7 +119,7 @@ The treaties in the case study are annual. Proportional treaties are written on 
 * **Local GAAP.** Ceded premium is earned in step with the gross premium it relates to. There is no separate earning pattern for the treaty.
 * **IFRS 17.** The reinsurance contract held is a separate contract with its own boundary. Under the PAA, the allocation of premiums paid follows the expected pattern of the treaty's coverage (IFRS 17.B126 by analogy, applied through IFRS 17.69–70). For a risk-attaching treaty the coverage is the underlying claims, so the allocation follows the gross insurance revenue pattern of the covered policies.
 
-The two patterns coincide for Motor and Commercial Liability, whose revenue is earned evenly. They differ for Property, whose IFRS 17 revenue for 2026 policies follows the seasonal storm exposure. The treaty boundary step $\Delta_{TB}$ in the walk measures exactly that difference. It reverses over the coverage period, as Appendix C shows.
+The two patterns coincide for Motor and Commercial Liability, whose revenue is earned evenly. They differ for Property, whose IFRS 17 revenue for 2026 policies follows the seasonal storm exposure. The treaty boundary step $$\Delta_{TB}$$ in the walk measures exactly that difference. It reverses over the coverage period, as Appendix C shows.
 
 ## 3.7 What both ledgers share
 

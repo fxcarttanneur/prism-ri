@@ -29,7 +29,6 @@ IFRS Foundation, *IFRS 17 Insurance Contracts*, as amended in June 2020 (effecti
 * *Insurance Supervision Ordinance* (ISO / AVO), SR 961.011, including the provisions on the statutory annual accounts of insurers.
 * *FINMA Insurance Supervision Ordinance* (AVO-FINMA), SR 961.011.1, presentation rules for the statutory accounts of insurers.
 * FINMA Circular 2017/2 *Corporate governance – insurers*.
-* FINMA Circular 2017/3 *SST*, which replaced FINMA Circular 2008/44 *SST*. Both concern the Swiss Solvency Test, not statutory accounting; they are listed because the project brief cites 2008/44.
 
 ## D.3 Supervisory guidance on AI and operational risk
 

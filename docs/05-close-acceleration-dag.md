@@ -73,12 +73,12 @@ Three GitHub Actions workflows run the graph:
 | `ai_governance_agent.yml` | after a successful close run on `main`, manual | builds the audit pack and lets the governance agent propose commentary and threshold flags as a pull request diff (Chapter 6) |
 | `jupyterlite.yml` | push to `main`, pull request, manual | builds the JupyterLite site with the `prism_ri` wheel and the notebook |
 
-## 5.6 From 12 days to 3
+## 5.6 Towards a 3-day close
 
-The saving does not come from a faster spreadsheet. It comes from three changes:
+The shorter calendar is a design goal, not a measured result. The saving it aims for does not come from a faster spreadsheet but from three changes:
 
 1. **Steps 2 and 3 run with the gross close.** Treaty cession and IFRS 17 valuation are nodes of the same graph and need no separate hand-off.
-2. **The reconciliation is the control layer.** CTL-07 proves the walk to $10^{-9}$ in every run. Finance reviews drivers rather than hunting for breaks.
+2. **The reconciliation is the control layer.** CTL-07 proves the walk to $$10^{-9}$$ in every run. Finance reviews drivers rather than hunting for breaks.
 3. **Commentary is drafted from structured data.** The governance agent writes a first draft from the audit pack; a person edits and approves it in a pull request.
 
 What remains manual is judgement: setting assumptions, reviewing threshold flags, approving commentary and signing off the audit pack. The interactive walkthrough in [`notebooks/01_ri_gross_to_net_walk.ipynb`](../notebooks/01_ri_gross_to_net_walk.ipynb) runs every node of the graph in sequence.

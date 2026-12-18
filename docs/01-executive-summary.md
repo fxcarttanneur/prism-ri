@@ -51,9 +51,9 @@ For the whole portfolio the net combined ratio moves from <!-- prism-ri:fact:tot
 
 Over the full run-off to <!-- prism-ri:fact:horizon -->2031Q4<!-- /prism-ri:fact:horizon -->, cumulative undiscounted net profit is CHF <!-- prism-ri:fact:runoff_profit -->23.764<!-- /prism-ri:fact:runoff_profit -->M in both ledgers; the difference is CHF <!-- prism-ri:fact:runoff_diff -->4.1e-08<!-- /prism-ri:fact:runoff_diff -->, inside the tolerance (CTL-08, Appendix C). The ledgers disagree on *when* profit emerges, never on *how much*.
 
-## 1.4 From a 12-day to a 3-day close
+## 1.4 Towards a 3-day close
 
-The gain comes from removing serial hand-offs, not from faster spreadsheets. Today the ceded close typically waits for the gross close, then for the reinsurance accounting team's technical accounts, then for an actuarial AIC run, then for a reconciliation pass. In `Prism-RI` these are nodes of one directed acyclic graph (Chapter 5) that run in the same computational pass as the gross close. The reconciliation is the control gates themselves: when CTL-07 passes, the walk is complete. On the synthetic case the full Q1–Q4 close, valuation, bridge and all <!-- prism-ri:fact:n_checks -->3,020<!-- /prism-ri:fact:n_checks --> control checks run in seconds on a laptop, and in the browser through JupyterLite.
+A shorter close calendar is a design goal of the pipeline, not a measured result: the paper reports no comparison with a manual close. The gain it aims for comes from removing serial hand-offs, not from faster spreadsheets. Today the ceded close typically waits for the gross close, then for the reinsurance accounting team's technical accounts, then for an actuarial AIC run, then for a reconciliation pass. In `Prism-RI` these are nodes of one directed acyclic graph (Chapter 5) that run in the same computational pass as the gross close. The reconciliation is the control gates themselves: when CTL-07 passes, the walk is complete. On the synthetic case the full Q1–Q4 close, valuation, bridge and all <!-- prism-ri:fact:n_checks -->3,020<!-- /prism-ri:fact:n_checks --> control checks run in seconds on a laptop, and in the browser through JupyterLite.
 
 ## 1.5 How to read this paper
 

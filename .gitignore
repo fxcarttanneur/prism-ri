@@ -13,3 +13,8 @@ lite/.cache/
 .jupyterlite.doit.db
 lite/.jupyterlite.doit.db
 *.docx
+outputs/
+prompts.txt
+CLAUDE.md
+PLAN.md
+NOTES-close-metrics.md

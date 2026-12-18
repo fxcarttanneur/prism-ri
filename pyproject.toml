@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-    { name = "F.-X. Cart-Tanneur" }
+    { name = "Francois-Xavier Cart-Tanneur" }
 ]
 keywords = [
     "actuarial-science",
@@ -56,6 +56,7 @@ ai = [
 [project.urls]
 Homepage = "https://github.com/fxcarttanneur/prism-ri"
 Repository = "https://github.com/fxcarttanneur/prism-ri"
+Documentation = "https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri"
 
 [tool.setuptools.packages.find]
 where = ["src"]

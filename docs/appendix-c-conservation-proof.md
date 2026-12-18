@@ -22,15 +22,15 @@ $$
 
 ## C.2 Each IFRS 17 item as a Local GAAP item plus a stock change
 
-Let $\Delta X(t) = X(t) - X(t-1)$.
+Let $$\Delta X(t) = X(t) - X(t-1)$$.
 
-1. **Revenue.** $ISR_g(t) = P_g(t) + \Delta(\text{UPR} - \text{LRC})(t)$. Revenue and earned premium differ only by the seasonal pattern; both earn the same written premium.
-2. **Gross claims.** The PV roll-forward gives $\text{PV}^{new}_g(t) + \text{Fin}_g(t) = L_g(t) - \Delta(\text{LIC}^{nom}_g - \text{LIC}^{PV}_g)(t)$, i.e. the PV at incurrence plus finance expense equals nominal incurred less the change in the discount stock.
-3. **Gross risk adjustment and loss component.** $\Delta RA_g$ and $\Delta LC$ are stock changes by definition.
-4. **Expenses.** $ISE_g$ contains B65; $\Pi^I$ deducts B66 separately. Together they equal $E_g$.
-5. **Reinsurance premium.** $\text{RIEXP}_i(t) = (P_c - C^{fix})(t) + \Delta(\text{UPR}_c - \text{ARC})(t)$, the ceded counterpart of item 1, with the fixed commission equal in both ledgers over the run-off (CTL-02).
-6. **Recoveries.** $V_c(t) + \text{RFIE}(t) = L_c(t) - \Delta(\text{LIC}^{nom}_c - \text{AIC}^{PV})(t)$, the ceded counterpart of item 2.
-7. **Reinsurance RA, NPR and LoReCo.** $\Delta RA_c$, $\Delta NPR$ and $\Delta LoReCo$ are stock changes by definition.
+1. **Revenue.** $$ISR_g(t) = P_g(t) + \Delta(\text{UPR} - \text{LRC})(t)$$. Revenue and earned premium differ only by the seasonal pattern; both earn the same written premium.
+2. **Gross claims.** The PV roll-forward gives $$\text{PV}^{new}_g(t) + \text{Fin}_g(t) = L_g(t) - \Delta(\text{LIC}^{nom}_g - \text{LIC}^{PV}_g)(t)$$, i.e. the PV at incurrence plus finance expense equals nominal incurred less the change in the discount stock.
+3. **Gross risk adjustment and loss component.** $$\Delta RA_g$$ and $$\Delta LC$$ are stock changes by definition.
+4. **Expenses.** $$ISE_g$$ contains B65; $$\Pi^I$$ deducts B66 separately. Together they equal $$E_g$$.
+5. **Reinsurance premium.** $$\text{RIEXP}_i(t) = (P_c - C^{fix})(t) + \Delta(\text{UPR}_c - \text{ARC})(t)$$, the ceded counterpart of item 1, with the fixed commission equal in both ledgers over the run-off (CTL-02).
+6. **Recoveries.** $$V_c(t) + \text{RFIE}(t) = L_c(t) - \Delta(\text{LIC}^{nom}_c - \text{AIC}^{PV})(t)$$, the ceded counterpart of item 2.
+7. **Reinsurance RA, NPR and LoReCo.** $$\Delta RA_c$$, $$\Delta NPR$$ and $$\Delta LoReCo$$ are stock changes by definition.
 8. **Contingent commission and reinstatement premium.** Identical amounts appear in both ledgers; IFRS 17 only presents them differently (IFRS 17.86).
 
 ## C.3 Profit difference per period
@@ -41,7 +41,7 @@ $$
 \Pi^{I}(t) - \Pi^{L}(t) = \Delta S(t),
 $$
 
-where $S$ is the sum of the timing stocks, with signs:
+where $$S$$ is the sum of the timing stocks, with signs:
 
 $$
 S = (\text{UPR} - \text{LRC}) + (\text{LIC}^{nom}_g - \text{LIC}^{PV}_g) - RA_g - LC - (\text{UPR}_c - \text{ARC}) - (\text{LIC}^{nom}_c - \text{AIC}^{PV}) + RA_c - NPR + LoReCo .
@@ -55,10 +55,10 @@ $$
 \sum_{t=1}^{T}\big(\Pi^{I}(t) - \Pi^{L}(t)\big) = S(T) - S(0).
 $$
 
-* **Opening.** At transition the LRC equals the UPR (gross and ceded), there are no claims stocks for the policies in scope, and no loss component, RA, NPR or LoReCo has been recognised. Hence $S(0) = 0$.
-* **Closing.** At the horizon all premium is earned, all claims and recoveries are paid, and every stock in $S$ is nil. Hence $S(T) = 0$.
+* **Opening.** At transition the LRC equals the UPR (gross and ceded), there are no claims stocks for the policies in scope, and no loss component, RA, NPR or LoReCo has been recognised. Hence $$S(0) = 0$$.
+* **Closing.** At the horizon all premium is earned, all claims and recoveries are paid, and every stock in $$S$$ is nil. Hence $$S(T) = 0$$.
 
-Therefore $\sum_t \Pi^I(t) = \sum_t \Pi^L(t)$. $\blacksquare$
+Therefore $$\sum_t \Pi^I(t) = \sum_t \Pi^L(t)$$. $$\blacksquare$$
 
 ## C.5 Numerical check
 
@@ -75,7 +75,7 @@ CTL-08 checks the claim for every line and the total, and checks that each stock
 
 *Table C.1: FY2026 and cumulative net profit to the horizon, CHF M.*
 
-The total difference is CHF <!-- prism-ri:fact:runoff_diff -->4.1e-08<!-- /prism-ri:fact:runoff_diff -->, against a tolerance of CHF 1e-6. The run-off path shows the gap $S(t)$ opening in 2026 and closing as claims are paid:
+The total difference is CHF <!-- prism-ri:fact:runoff_diff -->4.1e-08<!-- /prism-ri:fact:runoff_diff -->, against a tolerance of CHF 1e-6. The run-off path shows the gap $$S(t)$$ opening in 2026 and closing as claims are paid:
 
 <!-- prism-ri:table:runoff_path -->
 | Quarter end | Cum. profit LGAAP | Cum. profit IFRS 17 | Gap | LIC PV | AIC PV | LC | NPR |

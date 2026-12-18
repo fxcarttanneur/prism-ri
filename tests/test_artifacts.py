@@ -65,7 +65,12 @@ def test_governance_gate_rejects_typed_numbers() -> None:
 def test_summary_links_resolve() -> None:
     summary = DOCS_DIR / "SUMMARY.md"
     links = re.findall(r"\]\(([^)]+\.md)\)", summary.read_text(encoding="utf-8"))
-    assert len(links) == 11
+    chapters = {"01-executive-summary.md", "02-gross-to-net-bridge-math.md",
+                "03-treaty-mechanics-lgap-ifrs17.md", "04-loss-recovery-and-default-risk.md",
+                "05-close-acceleration-dag.md", "06-ai-governance-controls.md",
+                "07-q1-q4-case-study.md", "appendix-a-schema.md", "appendix-b-controls.md",
+                "appendix-c-conservation-proof.md", "appendix-d-references.md"}
+    assert chapters <= set(links)
     missing = [l for l in links if not (DOCS_DIR / l).exists()]
     if missing and not any(DOCS_DIR.glob("0*.md")):
         pytest.skip("docs not written yet")

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use Prism-RI, please cite it as below."
+type: software
+title: "Prism-RI: reinsurance held and the gross-to-net Combined Ratio walk for P&C insurers (Local GAAP to IFRS 17)"
+abstract: >-
+  An open-source Python pipeline that closes a Property & Casualty insurer's reinsurance held on the Swiss statutory
+  (Local GAAP) basis and under IFRS 17 (paragraphs 60-70A, Premium Allocation Approach) in a single deterministic pass,
+  and decomposes the difference between the two net Combined Ratios exactly into the gross spread, treaty boundary,
+  commission and reinstatement presentation, discounted Asset for Incurred Claims, reinsurer non-performance risk,
+  Loss-Recovery Component and denominator re-basing. Eight control gates, including multi-period net profit
+  conservation, are asserted on every close, and an AI agent drafts the commentary behind a human pull-request review
+  gate.
+authors:
+  - family-names: Cart-Tanneur
+    given-names: Francois-Xavier
+    affiliation: Independent Consultant
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/fxcarttanneur/prism-ri"
+url: "https://fxcarttanneur.github.io/prism-ri/"
+keywords:
+  - IFRS 17
+  - reinsurance contracts held
+  - Loss-Recovery Component
+  - Premium Allocation Approach
+  - property and casualty insurance
+  - combined ratio
+  - Swiss statutory accounts
+  - financial close automation
+  - AI governance
+  - human-in-the-loop

@@ -1,8 +1,8 @@
 # Appendix B: Control Gate Formal Specifications
 
-Each gate is a function in `prism_ri.controls`. It returns the number of checks performed and the largest absolute difference found, and raises its exception on the first failure. Monetary identities use a tolerance $\tau = 10^{-6}$ CHF; ratio identities use $10^{-9}$.
+Each gate is a function in `prism_ri.controls`. It returns the number of checks performed and the largest absolute difference found, and raises its exception on the first failure. Monetary identities use a tolerance $$\tau = 10^{-6}$$ CHF; ratio identities use $$10^{-9}$$.
 
-Notation: $\ell$ = line, $k$ = treaty, $t$ = quarter, $T$ = horizon, $|x| \le \tau$ means "equal within tolerance".
+Notation: $$\ell$$ = line, $$k$$ = treaty, $$t$$ = quarter, $$T$$ = horizon, $$|x| \le \tau$$ means "equal within tolerance".
 
 <!-- prism-ri:table:controls -->
 | Control | Stage | Name | Result | Checks | Max abs diff |
@@ -21,7 +21,7 @@ Notation: $\ell$ = line, $k$ = treaty, $t$ = quarter, $T$ = horizon, $|x| \le \t
 
 ## CTL-01 Treaty cession conservation (`TreatyConservationError`)
 
-For every line $\ell$ and quarter $t$:
+For every line $$\ell$$ and quarter $$t$$:
 
 $$
 \Big|\, L_g(\ell,t) - \textstyle\sum \text{triangle increments}\,\Big| \le \tau, \qquad
@@ -29,7 +29,7 @@ $$
 0 \le L_c(k,t) \le L_g(\ell,t),
 $$
 
-and for every treaty: cumulative ceded paid never exceeds cumulative ceded incurred and equals it at $T$; proportional ceded premium equals share × gross earned premium; GL ceded written premium equals the engine. For every XoL event, gross loss − prior cession − recovery = retained loss ≥ 0. The surplus share in `treaties_master.csv` equals the share computed from the risk profile.
+and for every treaty: cumulative ceded paid never exceeds cumulative ceded incurred and equals it at $$T$$; proportional ceded premium equals share × gross earned premium; GL ceded written premium equals the engine. For every XoL event, gross loss − prior cession − recovery = retained loss ≥ 0. The surplus share in `treaties_master.csv` equals the share computed from the risk profile.
 
 ## CTL-02 Commission and expense tie-out (`CommissionTieOutError`)
 
@@ -37,7 +37,7 @@ $$
 \Big|\textstyle\sum_{cc}\text{GL}(\ell,t,a,cc) - E_a(\ell,t)\Big| \le \tau \quad a \in \{\text{B65\_ACQ}, \text{B65\_MAINT}, \text{B66}\},
 $$
 
-$E_{B65} + E_{B66} = E_g$; insurance service expenses contain B65 only; $C = C^{fix} + C^{var}$ with $C^{var} \ge 0$; $c_{min} \le c(t) \le c_{max}$; the fixed commission is equal in both ledgers over the run-off; XoL treaties pay no commission.
+$$E_{B65} + E_{B66} = E_g$$; insurance service expenses contain B65 only; $$C = C^{fix} + C^{var}$$ with $$C^{var} \ge 0$$; $$c_{min} \le c(t) \le c_{max}$$; the fixed commission is equal in both ledgers over the run-off; XoL treaties pay no commission.
 
 ## CTL-03 Reinstatement premium (`ReinstatementError`)
 
@@ -63,7 +63,7 @@ $$
 PV(t-1) + \text{New}(t) + \text{Fin}(t) - CF(t) = PV(t), \qquad \text{Unwind}(t) + \text{RateChange}(t) = \text{Fin}(t),
 $$
 
-$\sum_t \text{New}(t) + \sum_t \text{Fin}(t) = \sum_t CF(t)$; nominal reserve = cumulative incurred − cumulative paid; $PV(T) = 0$.
+$$\sum_t \text{New}(t) + \sum_t \text{Fin}(t) = \sum_t CF(t)$$; nominal reserve = cumulative incurred − cumulative paid; $$PV(T) = 0$$.
 
 ## CTL-05 Non-performance risk (`NonPerformanceRiskError`)
 
@@ -71,11 +71,11 @@ $$
 0 \le NPR(k,t) \le \min\!\big(PV_c(k,t) + RA_c(k,t),\ \text{LGD}_k \cdot PV_c(k,t)\big),
 $$
 
-$NPR = 0$ when there is no exposure, $\sum_{t=1}^{T}\Delta NPR(k,t) = 0$ and $NPR(k,T) = 0$.
+$$NPR = 0$$ when there is no exposure, $$\sum_{t=1}^{T}\Delta NPR(k,t) = 0$$ and $$NPR(k,T) = 0$$.
 
 ## CTL-06 Loss-Recovery Component (`LossRecoveryMismatchError`)
 
-For every proportional treaty $k$ on line $\ell$ with share $q_k$:
+For every proportional treaty $$k$$ on line $$\ell$$ with share $$q_k$$:
 
 $$
 LC(\ell,t) \ge 0, \qquad
@@ -83,7 +83,7 @@ LC(\ell,t) > 0 \Rightarrow |LoReCo(k,t) - q_k\,LC(\ell,t)| \le \tau, \qquad
 LC(\ell,t) = 0 \Rightarrow LoReCo(k,t) = 0,
 $$
 
-non-proportional treaties carry no LoReCo, and $LoReCo(k,T) = 0$.
+non-proportional treaties carry no LoReCo, and $$LoReCo(k,T) = 0$$.
 
 ## CTL-07 Net bridge walk (`BridgeTieOutError`)
 
@@ -113,7 +113,7 @@ $$
 \Pi^{I}(t) = \underbrace{(ISR_g - ISE_g) - (\text{RIEXP}_i - \text{REC}_i)}_{\text{net insurance service result}} + \text{IFIE}_{net}(t) - E_{B66}(t),
 $$
 
-every IFRS 17 timing stock (gross LIC PV and RA, AIC PV and RA, NPR, LC, LoReCo, the difference between LRC and UPR) is nil at $T$, and the opening LRC equals the opening UPR at transition.
+every IFRS 17 timing stock (gross LIC PV and RA, AIC PV and RA, NPR, LC, LoReCo, the difference between LRC and UPR) is nil at $$T$$, and the opening LRC equals the opening UPR at transition.
 
 ## Tamper tests
 

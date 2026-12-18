@@ -1,0 +1,38 @@
+{
+  "title": "Prism-RI: reinsurance held and the gross-to-net Combined Ratio walk for P&C insurers (Local GAAP to IFRS 17)",
+  "upload_type": "software",
+  "description": "<p>Prism-RI is an open-source Python pipeline that closes a Property &amp; Casualty insurer's reinsurance held on the Swiss statutory (Local GAAP) basis and under IFRS 17 (paragraphs 60-70A) in a single deterministic pass. It decomposes the difference between the two net Combined Ratios exactly into the gross spread, treaty boundary, commission and reinstatement presentation, discounted Asset for Incurred Claims, reinsurer non-performance risk, Loss-Recovery Component and denominator re-basing, and asserts eight control gates, including multi-period net profit conservation, on every close. An AI agent only drafts the commentary; a human approves it through a pull request.</p><p>The release contains the code, synthetic data generator, tests, documentation generated from the code, a browser notebook and the Q1-Q4 2026 case study. Source: <a href=\"https://github.com/fxcarttanneur/prism-ri\">github.com/fxcarttanneur/prism-ri</a>.</p>",
+  "creators": [
+    {
+      "name": "Cart-Tanneur, Francois-Xavier",
+      "affiliation": "Independent Consultant"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "IFRS 17",
+    "reinsurance contracts held",
+    "Loss-Recovery Component",
+    "Premium Allocation Approach",
+    "property and casualty insurance",
+    "combined ratio",
+    "Swiss statutory accounts",
+    "financial close automation",
+    "AI governance",
+    "human-in-the-loop",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/fxcarttanneur/prism-ri",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

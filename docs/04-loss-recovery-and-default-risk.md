@@ -4,13 +4,13 @@ This chapter covers the two IFRS 17 items for reinsurance held that have no Loca
 
 ## 4.1 The Asset for Incurred Claims
 
-For each treaty the AIC at quarter end $t$ is the present value of future recoveries on claims already incurred, plus the risk adjustment for the risk transferred, less the non-performance adjustment:
+For each treaty the AIC at quarter end $$t$$ is the present value of future recoveries on claims already incurred, plus the risk adjustment for the risk transferred, less the non-performance adjustment:
 
 $$
 \text{AIC}(t) = \underbrace{\sum_{s>t} \text{Rec}(s)\, v_t(s-t)}_{\text{PV of recoveries}} + RA_c(t) - NPR(t).
 $$
 
-The discount factors $v_t(\tau) = (1 + y_t(\tau))^{-\tau}$ come from the CHF spot curve at the valuation date plus an illiquidity adjustment (bottom-up approach, IFRS 17.B80). The run-off beyond 2026 is valued on the 31.12.2026 curve held constant. The curves are generated in `snb_yield_curves.csv`:
+The discount factors $$v_t(\tau) = (1 + y_t(\tau))^{-\tau}$$ come from the CHF spot curve at the valuation date plus an illiquidity adjustment (bottom-up approach, IFRS 17.B80). The run-off beyond 2026 is valued on the 31.12.2026 curve held constant. The curves are generated in `snb_yield_curves.csv`:
 
 <!-- prism-ri:table:curves -->
 | Valuation date | 3m | 1y | 2y | 3y | 5y | 10y | Illiquidity adj. |
@@ -61,7 +61,7 @@ $$
 \text{FCF}^{rem}(t) = \sum_{i=1}^{3}\Big[\text{ELR}\cdot E(t+i)\cdot \sum_j p_j\, v_t(i+j)\,(1+ra) + m(t)\,E(t+i)\,v_t(i)\Big],
 $$
 
-where $E(t+i)$ is the premium still to be earned in quarter $t+i$, ELR the expected loss ratio, $p_j$ the payment pattern, $ra$ the RA loading and $m(t)$ the maintenance expense ratio.
+where $$E(t+i)$$ is the premium still to be earned in quarter $$t+i$$, ELR the expected loss ratio, $$p_j$$ the payment pattern, $$ra$$ the RA loading and $$m(t)$$ the maintenance expense ratio.
 
 In the case study the 2026 Commercial Liability group passes the test in Q1 and Q2. Two events then make it onerous:
 
@@ -117,7 +117,7 @@ with an annual probability of default by rating and a loss given default of 55% 
 
 *Table 4.4: Year-end non-performance allowance by treaty.*
 
-The allowance is small for highly rated counterparties and short-tailed business. It matters on the long-tailed Commercial Liability quota share placed with the A- reinsurer, where the allowance is largest relative to the AIC. CTL-05 checks that the allowance stays within $[0, \text{LGD}\times\text{exposure}]$, is nil without exposure, and that its changes add up to zero over the run-off.
+The allowance is small for highly rated counterparties and short-tailed business. It matters on the long-tailed Commercial Liability quota share placed with the A- reinsurer, where the allowance is largest relative to the AIC. CTL-05 checks that the allowance stays within $$[0, \text{LGD}\times\text{exposure}]$$, is nil without exposure, and that its changes add up to zero over the run-off.
 
 ## 4.4 Effect on the net ratio
 

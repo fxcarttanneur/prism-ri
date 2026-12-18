@@ -106,5 +106,5 @@ The curves are synthetic and shaped like CHF swap curves. They are not SNB data.
 | :--- | :--- |
 | `ledger_runoff.csv` | dual ledger by line and quarter from the opening date to the horizon: flows, stocks, ratio numerators and denominators, profit in both ledgers |
 | `treaty_ledger.csv` | per treaty and quarter: earned and allocated premium, commission, reinstatement premium, recoveries, AIC, RA, NPR, LoReCo |
-| `cr_bridge_q1_q4.csv` | the walk by line and period (Q1–Q4 and FY): ratios, the seven steps, and the CHF pairs $(n_k, d_k)$ |
+| `cr_bridge_q1_q4.csv` | the walk by line and period (Q1–Q4 and FY): ratios, the seven steps, and the CHF pairs $$(n_k, d_k)$$ |
 | `audit_pack.json`, `audit_pack.md` | control results, headline metrics and the SHA-256 hash of every input |
