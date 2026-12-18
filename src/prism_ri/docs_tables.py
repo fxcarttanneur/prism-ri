@@ -31,16 +31,28 @@ _TABLE = re.compile(r"(<!-- prism-ri:table:([a-z0-9_]+) -->\n)(.*?)(<!-- /prism-
 _FACT = re.compile(r"(<!-- prism-ri:fact:([a-z0-9_]+) -->)(.*?)(<!-- /prism-ri:fact:\2 -->)")
 
 
+def _r(x: float, nd: int) -> float:
+    """Round and drop the sign of a rounded zero, so floating-point noise never flips '-0.00'."""
+    v = round(x, nd)
+    return 0.0 if v == 0 else v
+
+
 def chf_m(x: float, nd: int = 2) -> str:
-    return f"{x / 1e6:,.{nd}f}"
+    return f"{_r(x / 1e6, nd):,.{nd}f}"
 
 
 def pct(x: float, nd: int = 2) -> str:
-    return f"{100 * x:.{nd}f}%"
+    return f"{_r(100 * x, nd):.{nd}f}%"
 
 
 def pts(x: float, nd: int = 2) -> str:
-    return f"{100 * x:+.{nd}f}"
+    return f"{_r(100 * x, nd):+.{nd}f}"
+
+
+def within(x: float, tol: float) -> str:
+    """A residual shown as its tolerance bound, so that the text does not depend on the platform's
+    floating-point noise; a residual outside the tolerance is shown in full."""
+    return f"< {tol:.0e}" if abs(x) < tol else f"{x:.2e}"
 
 
 def md_table(header: list[str], rows: list[list[str]], align: str | None = None) -> str:
@@ -162,7 +174,8 @@ def _walk(c: DocsContext, keys: list[tuple[str, str]]) -> str:
     rows.append(["**CR Net IFRS 17**"] + [f"**{pct(c.br(lob, p, 'cr_net_ifrs17'))}**"
                                           for lob, p in keys])
     rows.append(["Check: sum of steps − spread"]
-                + [f"{c.br(lob, p, 'cr_net_lgaap') + sum(c.br(lob, p, d) for d in DRIVERS) - c.br(lob, p, 'cr_net_ifrs17'):.1e}"
+                + [within(c.br(lob, p, 'cr_net_lgaap') + sum(c.br(lob, p, d) for d in DRIVERS)
+                          - c.br(lob, p, 'cr_net_ifrs17'), 1e-9)
                    for lob, p in keys])
     return md_table(header, rows)
 
@@ -289,7 +302,7 @@ def t_runoff(c: DocsContext) -> str:
         a, b = float(sub["profit_l"].sum()), float(sub["profit_i"].sum())
         rows.append([LOB_NAMES[lob], chf_m(float(rep["profit_l"].sum()), 3),
                      chf_m(float(rep["profit_i"].sum()), 3), chf_m(a, 3), chf_m(b, 3),
-                     f"{a - b:.2e}"])
+                     within(a - b, A.TOL_CHF)])
     return md_table(["Line", "FY2026 profit LGAAP", "FY2026 profit IFRS 17",
                      f"Cumulative to {A.period_label(A.T_HORIZON)} LGAAP",
                      f"Cumulative to {A.period_label(A.T_HORIZON)} IFRS 17",
@@ -312,8 +325,8 @@ def t_runoff_path(c: DocsContext) -> str:
 
 def t_controls(c: DocsContext) -> str:
     rows = [[r.control_id, r.stage, r.name, "PASS" if r.passed else "FAIL", str(r.checks),
-             f"{r.max_abs_diff:.1e}"] for r in c.controls]
-    return md_table(["Control", "Stage", "Name", "Result", "Checks", "Max abs diff"], rows,
+             within(r.max_abs_diff, A.TOL_CHF)] for r in c.controls]
+    return md_table(["Control", "Stage", "Name", "Result", "Checks", "Max abs diff (CHF)"], rows,
                     "lllcrr")
 
 
@@ -366,10 +379,10 @@ def facts(c: DocsContext) -> dict[str, str]:
     out["cat_reinst"] = chf_m(cat.reinstatement_premium, 3)
     out["surplus_share"] = pct(c.res.engine.surplus_share)
     out["n_checks"] = f"{sum(r.checks for r in c.controls):,}"
-    out["max_diff"] = f"{max(r.max_abs_diff for r in c.controls):.1e}"
+    out["max_diff"] = within(max(r.max_abs_diff for r in c.controls), A.TOL_CHF)
     tot = c.led[(c.led["lob"] == "TOTAL") & (c.led["t"] >= 1)]
     out["runoff_profit"] = chf_m(float(tot["profit_l"].sum()), 3)
-    out["runoff_diff"] = f"{float(tot['profit_l'].sum() - tot['profit_i'].sum()):.1e}"
+    out["runoff_diff"] = within(float(tot["profit_l"].sum() - tot["profit_i"].sum()), A.TOL_CHF)
     out["horizon"] = A.period_label(A.T_HORIZON)
     out["npr_ye_total"] = chf_m(c.led_at("TOTAL", A.N_REPORT, "npr"), 3)
     out["aic_ye_total"] = chf_m(c.led_at("TOTAL", A.N_REPORT, "aic_pv"), 2)

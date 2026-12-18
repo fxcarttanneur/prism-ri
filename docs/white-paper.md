@@ -97,10 +97,10 @@ windstorm, a Q3 maintenance cost shock and a Q4 fall in CHF rates.
 | Commission & reinstatement reclassification (IFRS 17.86) | +0.06 | +0.70 | -2.74 | -0.08 |
 | AIC discounting & risk adjustment (IFRS 17.64) | -0.43 | -0.17 | -1.84 | -0.61 |
 | Reinsurer non-performance risk (IFRS 17.63) | +0.00 | +0.00 | +0.05 | +0.01 |
-| Loss-Recovery Component (IFRS 17.66A) | -0.00 | -0.00 | -0.74 | -0.15 |
+| Loss-Recovery Component (IFRS 17.66A) | +0.00 | +0.00 | -0.74 | -0.15 |
 | Denominator re-basing (gross -> net premium) | -1.46 | -1.54 | -0.16 | -1.24 |
 | **CR Net IFRS 17** | **93.56%** | **88.23%** | **111.56%** | **95.15%** |
-| Check: sum of steps − spread | 0.0e+00 | 2.2e-16 | 0.0e+00 | 0.0e+00 |
+| Check: sum of steps − spread | < 1e-09 | < 1e-09 | < 1e-09 | < 1e-09 |
 <!-- /prism-ri:table:bridge_fy_lob -->
 
 *Table 1: FY2026 net Combined Ratio walk by line, in percentage points.*
@@ -126,10 +126,10 @@ For the portfolio, the net ratio is <!-- prism-ri:fact:total_fy_cr_net_lgaap -->
 | Commission & reinstatement reclassification (IFRS 17.86) | +1.12 | -1.56 | -0.81 | +0.89 | -0.08 |
 | AIC discounting & risk adjustment (IFRS 17.64) | -0.77 | -1.00 | -0.29 | -0.36 | -0.61 |
 | Reinsurer non-performance risk (IFRS 17.63) | +0.02 | +0.02 | +0.01 | +0.01 | +0.01 |
-| Loss-Recovery Component (IFRS 17.66A) | -0.00 | -0.00 | -0.35 | -0.24 | -0.15 |
+| Loss-Recovery Component (IFRS 17.66A) | +0.00 | +0.00 | -0.35 | -0.24 | -0.15 |
 | Denominator re-basing (gross -> net premium) | -0.61 | -2.82 | -2.66 | +1.49 | -1.24 |
 | **CR Net IFRS 17** | **88.88%** | **99.37%** | **97.98%** | **93.86%** | **95.15%** |
-| Check: sum of steps − spread | -1.1e-16 | 1.1e-16 | -2.2e-16 | -1.1e-16 | 0.0e+00 |
+| Check: sum of steps − spread | < 1e-09 | < 1e-09 | < 1e-09 | < 1e-09 | < 1e-09 |
 <!-- /prism-ri:table:bridge_total -->
 
 *Table 2: Net Combined Ratio walk by quarter, all lines. The last row is the residual checked by CTL-07.*
@@ -147,10 +147,10 @@ profit is the same on both bases ([Appendix C](appendix-c-conservation-proof.md)
 <!-- prism-ri:table:runoff -->
 | Line | FY2026 profit LGAAP | FY2026 profit IFRS 17 | Cumulative to 2031Q4 LGAAP | Cumulative to 2031Q4 IFRS 17 | Difference (CHF) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Motor Liability | 0.791 | -1.154 | 10.262 | 10.262 | 1.30e-08 |
-| Property | 7.521 | 6.329 | 25.041 | 25.041 | 0.00e+00 |
-| Commercial Liability | -10.438 | -13.761 | -11.540 | -11.540 | 5.59e-09 |
-| Total | -2.126 | -8.587 | 23.764 | 23.764 | 4.10e-08 |
+| Motor Liability | 0.791 | -1.154 | 10.262 | 10.262 | < 1e-06 |
+| Property | 7.521 | 6.329 | 25.041 | 25.041 | < 1e-06 |
+| Commercial Liability | -10.438 | -13.761 | -11.540 | -11.540 | < 1e-06 |
+| Total | -2.126 | -8.587 | 23.764 | 23.764 | < 1e-06 |
 <!-- /prism-ri:table:runoff -->
 
 *Table 3: FY2026 and cumulative net profit to the horizon, CHF M.*
@@ -161,16 +161,16 @@ would leave a permanent difference between the ledgers.
 ## 6. Controls and governance
 
 <!-- prism-ri:table:controls -->
-| Control | Stage | Name | Result | Checks | Max abs diff |
+| Control | Stage | Name | Result | Checks | Max abs diff (CHF) |
 | :--- | :--- | :--- | :---: | ---: | ---: |
-| CTL-01 | Treaty Cession | Treaty cession conservation | PASS | 701 | 7.5e-09 |
-| CTL-02 | Expense & Commission | Commission & B65/B66 expense tie-out | PASS | 653 | 5.6e-09 |
-| CTL-03 | Reinstatement | Reinstatement premium reconciliation | PASS | 49 | 1.2e-10 |
-| CTL-04 | AIC Discounting | AIC discounting & finance income isolation | PASS | 816 | 3.0e-08 |
-| CTL-05 | Default Risk (NPR) | Non-performance risk bounds | PASS | 390 | 9.1e-13 |
-| CTL-06 | Loss-Recovery | Loss-Recovery Component trigger | PASS | 255 | 0.0e+00 |
-| CTL-07 | Net Bridge Walk | Net combined ratio waterfall tie-out | PASS | 100 | 6.3e-08 |
-| CTL-08 | Run-Off Invariance | Multi-period net profit conservation | PASS | 56 | 4.1e-08 |
+| CTL-01 | Treaty Cession | Treaty cession conservation | PASS | 701 | < 1e-06 |
+| CTL-02 | Expense & Commission | Commission & B65/B66 expense tie-out | PASS | 653 | < 1e-06 |
+| CTL-03 | Reinstatement | Reinstatement premium reconciliation | PASS | 49 | < 1e-06 |
+| CTL-04 | AIC Discounting | AIC discounting & finance income isolation | PASS | 816 | < 1e-06 |
+| CTL-05 | Default Risk (NPR) | Non-performance risk bounds | PASS | 390 | < 1e-06 |
+| CTL-06 | Loss-Recovery | Loss-Recovery Component trigger | PASS | 255 | < 1e-06 |
+| CTL-07 | Net Bridge Walk | Net combined ratio waterfall tie-out | PASS | 100 | < 1e-06 |
+| CTL-08 | Run-Off Invariance | Multi-period net profit conservation | PASS | 56 | < 1e-06 |
 <!-- /prism-ri:table:controls -->
 
 *Table 4: Control gate results.*

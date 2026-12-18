@@ -5,16 +5,16 @@ Each gate is a function in `prism_ri.controls`. It returns the number of checks 
 Notation: $$\ell$$ = line, $$k$$ = treaty, $$t$$ = quarter, $$T$$ = horizon, $$|x| \le \tau$$ means "equal within tolerance".
 
 <!-- prism-ri:table:controls -->
-| Control | Stage | Name | Result | Checks | Max abs diff |
+| Control | Stage | Name | Result | Checks | Max abs diff (CHF) |
 | :--- | :--- | :--- | :---: | ---: | ---: |
-| CTL-01 | Treaty Cession | Treaty cession conservation | PASS | 701 | 7.5e-09 |
-| CTL-02 | Expense & Commission | Commission & B65/B66 expense tie-out | PASS | 653 | 5.6e-09 |
-| CTL-03 | Reinstatement | Reinstatement premium reconciliation | PASS | 49 | 1.2e-10 |
-| CTL-04 | AIC Discounting | AIC discounting & finance income isolation | PASS | 816 | 3.0e-08 |
-| CTL-05 | Default Risk (NPR) | Non-performance risk bounds | PASS | 390 | 9.1e-13 |
-| CTL-06 | Loss-Recovery | Loss-Recovery Component trigger | PASS | 255 | 0.0e+00 |
-| CTL-07 | Net Bridge Walk | Net combined ratio waterfall tie-out | PASS | 100 | 6.3e-08 |
-| CTL-08 | Run-Off Invariance | Multi-period net profit conservation | PASS | 56 | 4.1e-08 |
+| CTL-01 | Treaty Cession | Treaty cession conservation | PASS | 701 | < 1e-06 |
+| CTL-02 | Expense & Commission | Commission & B65/B66 expense tie-out | PASS | 653 | < 1e-06 |
+| CTL-03 | Reinstatement | Reinstatement premium reconciliation | PASS | 49 | < 1e-06 |
+| CTL-04 | AIC Discounting | AIC discounting & finance income isolation | PASS | 816 | < 1e-06 |
+| CTL-05 | Default Risk (NPR) | Non-performance risk bounds | PASS | 390 | < 1e-06 |
+| CTL-06 | Loss-Recovery | Loss-Recovery Component trigger | PASS | 255 | < 1e-06 |
+| CTL-07 | Net Bridge Walk | Net combined ratio waterfall tie-out | PASS | 100 | < 1e-06 |
+| CTL-08 | Run-Off Invariance | Multi-period net profit conservation | PASS | 56 | < 1e-06 |
 <!-- /prism-ri:table:controls -->
 
 *Table B.1: Results on the case study.*

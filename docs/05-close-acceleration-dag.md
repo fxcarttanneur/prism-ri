@@ -61,7 +61,7 @@ python -m prism_ri.docs_tables      # refresh tables and figures in docs/
 pytest -v
 ```
 
-On the case study the full close, including all <!-- prism-ri:fact:n_checks -->3,020<!-- /prism-ri:fact:n_checks --> control checks, runs in a few seconds. The largest absolute difference found by any check is <!-- prism-ri:fact:max_diff -->6.3e-08<!-- /prism-ri:fact:max_diff --> CHF, against a tolerance of 1e-6 CHF.
+On the case study the full close, including all <!-- prism-ri:fact:n_checks -->3,020<!-- /prism-ri:fact:n_checks --> control checks, runs in a few seconds. Every check agrees to <!-- prism-ri:fact:max_diff -->< 1e-06<!-- /prism-ri:fact:max_diff --> CHF, the tolerance of the gates.
 
 ## 5.5 Continuous integration
 

@@ -67,15 +67,15 @@ CTL-08 checks the claim for every line and the total, and checks that each stock
 <!-- prism-ri:table:runoff -->
 | Line | FY2026 profit LGAAP | FY2026 profit IFRS 17 | Cumulative to 2031Q4 LGAAP | Cumulative to 2031Q4 IFRS 17 | Difference (CHF) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Motor Liability | 0.791 | -1.154 | 10.262 | 10.262 | 1.30e-08 |
-| Property | 7.521 | 6.329 | 25.041 | 25.041 | 0.00e+00 |
-| Commercial Liability | -10.438 | -13.761 | -11.540 | -11.540 | 5.59e-09 |
-| Total | -2.126 | -8.587 | 23.764 | 23.764 | 4.10e-08 |
+| Motor Liability | 0.791 | -1.154 | 10.262 | 10.262 | < 1e-06 |
+| Property | 7.521 | 6.329 | 25.041 | 25.041 | < 1e-06 |
+| Commercial Liability | -10.438 | -13.761 | -11.540 | -11.540 | < 1e-06 |
+| Total | -2.126 | -8.587 | 23.764 | 23.764 | < 1e-06 |
 <!-- /prism-ri:table:runoff -->
 
 *Table C.1: FY2026 and cumulative net profit to the horizon, CHF M.*
 
-The total difference is CHF <!-- prism-ri:fact:runoff_diff -->4.1e-08<!-- /prism-ri:fact:runoff_diff -->, against a tolerance of CHF 1e-6. The run-off path shows the gap $$S(t)$$ opening in 2026 and closing as claims are paid:
+The total difference is <!-- prism-ri:fact:runoff_diff -->< 1e-06<!-- /prism-ri:fact:runoff_diff --> CHF, the tolerance of CTL-08. The run-off path shows the gap $$S(t)$$ opening in 2026 and closing as claims are paid:
 
 <!-- prism-ri:table:runoff_path -->
 | Quarter end | Cum. profit LGAAP | Cum. profit IFRS 17 | Gap | LIC PV | AIC PV | LC | NPR |
@@ -89,7 +89,7 @@ The total difference is CHF <!-- prism-ri:fact:runoff_diff -->4.1e-08<!-- /prism
 | 2028Q4 | 23.76 | 21.83 | -1.9378 | 57.09 | 22.72 | 0.000 | 0.0123 |
 | 2029Q4 | 23.76 | 23.23 | -0.5364 | 14.66 | 6.00 | 0.000 | 0.0024 |
 | 2030Q4 | 23.76 | 23.73 | -0.0358 | 0.95 | 0.39 | 0.000 | 0.0001 |
-| 2031Q4 | 23.76 | 23.76 | -0.0000 | 0.00 | 0.00 | 0.000 | 0.0000 |
+| 2031Q4 | 23.76 | 23.76 | 0.0000 | 0.00 | 0.00 | 0.000 | 0.0000 |
 <!-- /prism-ri:table:runoff_path -->
 
 *Table C.2: Cumulative profit and IFRS 17 timing stocks along the run-off, CHF M.*
