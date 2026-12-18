@@ -155,11 +155,11 @@ to be added
 
 **Results and paper**
 - [Case study results](docs/07-q1-q4-case-study.md): the results of the synthetic FY2026 close
-- [White paper](docs/white-paper.md): the method, the proofs and the results as one paper
+- [White paper](docs/SUMMARY.md): the method, the proofs and the results as one paper
 
 **Appendices**
-- [Data schema](docs/appendix-a-data-schema.md), [control assertions](docs/appendix-b-control-assertions.md),
-  [references] to be added
+- [Data schema](docs/appendix-a-schema.md), [control assertions](docs/appendix-b-controls.md),
+  [conservation proof](docs/appendix-c-conservation-proof.md), [references](docs/appendix-d-references.md)
 
 ## Roadmap
 
