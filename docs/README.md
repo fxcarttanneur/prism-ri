@@ -40,11 +40,16 @@ python -m prism_ri.docs_tables --check  # what CI runs
 
 ## Part of the Prism series
 
-| Project | Question it answers |
-| :-- | :-- |
-| [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) | which life insurance costs are directly attributable (B65) or not (B66) |
-| [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one |
-| **Prism-RI** | why the net Combined Ratios differ once reinsurance held is taken into account |
+Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
+
+| Project | Business | IFRS 17 model | Question it answers |
+| :-- | :-- | :-- | :-- |
+| [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+| [Prism-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-csm) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
+| [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+| **Prism-RI** (this site) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
+
+[Prism Suite](https://github.com/fxcarttanneur/prism-suite) runs the four modules in one close from a single command line.
 
 ## Links
 
@@ -52,7 +57,7 @@ python -m prism_ri.docs_tables --check  # what CI runs
 * **Source code:** [github.com/fxcarttanneur/prism-ri](https://github.com/fxcarttanneur/prism-ri)
 * **Run the notebook in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-ri/lab/index.html?path=01_ri_gross_to_net_walk.ipynb)
 * **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819)
-* **Prism series:** [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) is the gross companion for property and casualty insurers, and [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) the case study for life insurers. The projects share no code and each runs on its own
+* **Prism series:** [all projects and Prism Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-ri/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 

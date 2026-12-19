@@ -19,17 +19,19 @@ allowance for reinsurer default (IFRS 17.63), a separate presentation of commiss
 (IFRS 17.86) and, when the underlying business is onerous, a Loss-Recovery Component (IFRS 17.66A-66B). This pipeline
 does the net walk as part of the close.
 
-> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and none
-> needs another to run.
+> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
 >
 > | Project | Business | IFRS 17 model | Question it answers |
-> |---|---|---|---|
-> | [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | Life | expenses flow through the Contractual Service Margin | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
-> | [Prism-PC-Bridge](https://github.com/fxcarttanneur/prism-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach, discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+> | :-- | :-- | :-- | :-- |
+> | [Prism-17](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+> | [Prism-CSM](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
+> | [Prism-PC-Bridge](https://github.com/fxcarttanneur/prism-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
 > | **Prism-RI** (this repository) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 >
 > Prism-RI starts its walk from the gross spread that Prism-PC-Bridge explains, and uses the same B65/B66 expense
 > split as Prism-17. No code is shared between the repositories.
+>
+> [Prism Suite](https://github.com/fxcarttanneur/prism-suite) runs the four modules in one close from a single command line.
 
 > **Status:** a working prototype on synthetic data. It has the dual-ledger close of five treaties, the net Combined
 > Ratio walk, eight control gates, an Audit Pack, AI-drafted commentary that a person reviews, documentation generated
