@@ -208,8 +208,8 @@ pandoc docs/0*.md docs/appendix-*.md -o prism-ri-whitepaper.docx --toc
 ## How to cite
 
 Each GitHub release is archived on Zenodo. Cite all versions with
-[10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819), or v0.1.0 alone with
-[10.5281/zenodo.25393821](https://doi.org/10.5281/zenodo.25393821). Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button gives them in APA and
+[10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819). That page
+also lists the DOI of each single version. Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository" button gives them in APA and
 BibTeX.
 
 ## Author

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prism-ri"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministic Reinsurance Held Mirroring & Gross-to-Net Dual-Ledger Close Bridge (Local GAAP <-> IFRS 17)"
 readme = "README.md"
 requires-python = ">=3.11"
